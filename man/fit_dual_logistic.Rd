@@ -38,26 +38,22 @@ rapidly and slowly degradable fractions.
 
 \deqn{
 V(t)=
-\frac{V1F}
-{
-1+\exp\left[2-4k1(t-\lambda)\right]
-}
+\frac{V_{1F}}
+{1+e^{2-4k_1(t-\lambda)}}
 +
-\frac{V2F}
-{
-1+\exp\left[2-4k2(t-\lambda)\right]
-}
+\frac{V_{2F}}
+{1+e^{2-4k_2(t-\lambda)}}
 }
 
 where:
 
 \itemize{
 \item \eqn{V(t)} is cumulative gas production at time \eqn{t}
-\item \eqn{V1F} is the final gas volume from the rapidly fermentable fraction
-\item \eqn{V2F} is the final gas volume from the slowly fermentable fraction
-\item \eqn{k1} is the fractional rate constant of the rapid fraction
-\item \eqn{k2} is the fractional rate constant of the slow fraction
-\item \eqn{\lambda} is lag time
+\item \eqn{V_{1F}} is the final gas volume from the rapidly fermentable fraction
+\item \eqn{V_{2F}} is the final gas volume from the slowly fermentable fraction
+\item \eqn{k_1} is the fractional rate constant of the rapid fraction
+\item \eqn{k_2} is the fractional rate constant of the slow fraction
+\item \eqn{\lambda} is the lag time
 }
 }
 

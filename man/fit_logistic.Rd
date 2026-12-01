@@ -38,11 +38,7 @@ V(t)
 =
 \frac{A}
 {
-1+\exp
-\left[
-2+
-4k(\lambda-t)
-\right]
+1+e^{\left[2+4k(\lambda-t)\right]}
 }
 }
 

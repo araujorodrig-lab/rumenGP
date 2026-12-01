@@ -38,18 +38,10 @@ an explicit lag phase.
 V(t)
 =
 \frac{
-A
-\left(
-1-e^{-k(t-\lambda)}
-\right)
+A\left(1-e^{-k(t-\lambda)}\right)
 }
 {
-1+\exp
-\left[
-\ln\left(\frac{1}{d}\right)
--
-k(t-\lambda)
-\right]
+1+e^{\left[\ln\left(\frac{1}{d}\right)-k(t-\lambda)\right]}
 }
 }
 

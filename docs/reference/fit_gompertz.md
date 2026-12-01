@@ -41,8 +41,7 @@ A `gompertz_fit` object containing:
 
 ### Equation
 
-\$\$ V(t)= A \exp \left\[ - \exp \left( \frac{\mu e}{A} (\lambda-t) + 1
-\right) \right\] \$\$
+\$\$ V(t)= A\\e^{-e^{\left(\frac{\mu e}{A}(\lambda-t)+1\right)}} \$\$
 
 where:
 
@@ -52,7 +51,7 @@ where:
 
 - \\\mu\\ is the maximum gas production rate
 
-- \\\lambda\\ is lag time
+- \\\lambda\\ is the lag time
 
 - \\e\\ is Euler's number
 

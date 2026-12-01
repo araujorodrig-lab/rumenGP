@@ -10,26 +10,20 @@
 #' V(t)
 #' =
 #' \frac{
-#' A
-#' \left(
-#' 1-e^{-kt}
-#' \right)
+#' A\left(1-e^{-kt}\right)
 #' }
 #' {
-#' 1+\exp
-#' \left[
-#' \ln\left(\frac{1}{d}\right)-kt
-#' \right]
+#' 1+e^{\left[\ln\left(\frac{1}{d}\right)-kt\right]}
 #' }
 #' }
 #'
 #' where:
 #'
 #' \itemize{
-#'   \item \eqn{V(t)} is cumulative gas production at time \eqn{t}
-#'   \item \eqn{A} is asymptotic gas production
-#'   \item \eqn{k} is the fractional rate constant
-#'   \item \eqn{d} is a shape parameter
+#' \item \eqn{V(t)} is cumulative gas production at time \eqn{t}
+#' \item \eqn{A} is asymptotic gas production
+#' \item \eqn{k} is the fractional rate constant
+#' \item \eqn{d} is a shape parameter
 #' }
 #'
 #' ## Interpretation

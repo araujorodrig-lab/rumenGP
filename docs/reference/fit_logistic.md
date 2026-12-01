@@ -41,7 +41,7 @@ A `logistic_fit` object containing:
 
 ### Equation
 
-\$\$ V(t) = \frac{A} { 1+\exp \left\[ 2+ 4k(\lambda-t) \right\] } \$\$
+\$\$ V(t) = \frac{A} { 1+e^{\left\[2+4k(\lambda-t)\right\]} } \$\$
 
 where:
 

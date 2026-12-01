@@ -8,28 +8,17 @@
 #'
 #' \deqn{
 #' V(t)=
-#' A
-#' \exp
-#' \left[
-#' -
-#' \exp
-#' \left(
-#' \frac{\mu e}{A}
-#' (\lambda-t)
-#' +
-#' 1
-#' \right)
-#' \right]
+#' A\,e^{-e^{\left(\frac{\mu e}{A}(\lambda-t)+1\right)}}
 #' }
 #'
 #' where:
 #'
 #' \itemize{
-#'   \item \eqn{V(t)} is cumulative gas production at time \eqn{t}
-#'   \item \eqn{A} is asymptotic gas production
-#'   \item \eqn{\mu} is the maximum gas production rate
-#'   \item \eqn{\lambda} is lag time
-#'   \item \eqn{e} is Euler's number
+#' \item \eqn{V(t)} is cumulative gas production at time \eqn{t}
+#' \item \eqn{A} is asymptotic gas production
+#' \item \eqn{\mu} is the maximum gas production rate
+#' \item \eqn{\lambda} is the lag time
+#' \item \eqn{e} is Euler's number
 #' }
 #'
 #' ## Interpretation

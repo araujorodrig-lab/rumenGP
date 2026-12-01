@@ -37,16 +37,10 @@ an explicit lag phase.
 V(t)
 =
 \frac{
-A
-\left(
-1-e^{-kt}
-\right)
+A\left(1-e^{-kt}\right)
 }
 {
-1+\exp
-\left[
-\ln\left(\frac{1}{d}\right)-kt
-\right]
+1+e^{\left[\ln\left(\frac{1}{d}\right)-kt\right]}
 }
 }
 

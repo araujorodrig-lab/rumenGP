@@ -40,8 +40,8 @@ A `le0_fit` object containing:
 
 ### Equation
 
-\$\$ V(t) = \frac{ A \left( 1-e^{-kt} \right) } { 1+\exp \left\[
-\ln\left(\frac{1}{d}\right)-kt \right\] } \$\$
+\$\$ V(t) = \frac{ A\left(1-e^{-kt}\right) } {
+1+e^{\left\[\ln\left(\frac{1}{d}\right)-kt\right\]} } \$\$
 
 where:
 

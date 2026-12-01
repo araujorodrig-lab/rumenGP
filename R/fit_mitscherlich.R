@@ -13,8 +13,7 @@
 #' \left[
 #' 1
 #' -
-#' \exp
-#' \left(
+#' e^{
 #' -k(t-\lambda)
 #' -
 #' d
@@ -23,18 +22,18 @@
 #' -
 #' \sqrt{\lambda+0.001}
 #' \right)
-#' \right)
+#' }
 #' \right]
 #' }
 #'
 #' where:
 #'
 #' \itemize{
-#'   \item \eqn{V(t)} is cumulative gas production at time \eqn{t}
-#'   \item \eqn{A} is asymptotic gas production
-#'   \item \eqn{k} is the fractional rate constant
-#'   \item \eqn{d} is a diffusion or shape parameter
-#'   \item \eqn{\lambda} is lag time
+#' \item \eqn{V(t)} is cumulative gas production at time \eqn{t}
+#' \item \eqn{A} is asymptotic gas production
+#' \item \eqn{k} is the fractional rate constant
+#' \item \eqn{d} is a diffusion or shape parameter
+#' \item \eqn{\lambda} is lag time
 #' }
 #'
 #' ## Interpretation

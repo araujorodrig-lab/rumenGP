@@ -41,8 +41,7 @@ A
 \left[
 1
 -
-\exp
-\left(
+e^{
 -k(t-\lambda)
 -
 d
@@ -51,7 +50,7 @@ d
 -
 \sqrt{\lambda+0.001}
 \right)
-\right)
+}
 \right]
 }
 

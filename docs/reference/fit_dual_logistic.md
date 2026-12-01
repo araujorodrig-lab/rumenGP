@@ -47,22 +47,24 @@ A `dual_logistic_fit` object containing:
 
 ### Equation
 
-\$\$ V(t)= \frac{V1F} { 1+\exp\left\[2-4k1(t-\lambda)\right\] } +
-\frac{V2F} { 1+\exp\left\[2-4k2(t-\lambda)\right\] } \$\$
+\$\$ V(t)= \frac{V\_{1F}} {1+e^{2-4k_1(t-\lambda)}} + \frac{V\_{2F}}
+{1+e^{2-4k_2(t-\lambda)}} \$\$
 
 where:
 
 - \\V(t)\\ is cumulative gas production at time \\t\\
 
-- \\V1F\\ is the final gas volume from the rapidly fermentable fraction
+- \\V\_{1F}\\ is the final gas volume from the rapidly fermentable
+  fraction
 
-- \\V2F\\ is the final gas volume from the slowly fermentable fraction
+- \\V\_{2F}\\ is the final gas volume from the slowly fermentable
+  fraction
 
-- \\k1\\ is the fractional rate constant of the rapid fraction
+- \\k_1\\ is the fractional rate constant of the rapid fraction
 
-- \\k2\\ is the fractional rate constant of the slow fraction
+- \\k_2\\ is the fractional rate constant of the slow fraction
 
-- \\\lambda\\ is lag time
+- \\\lambda\\ is the lag time
 
 ### Interpretation
 

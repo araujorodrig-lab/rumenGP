@@ -43,8 +43,8 @@ A `mitscherlich_fit` object containing:
 
 ### Equation
 
-\$\$ V(t) = A \left\[ 1 - \exp \left( -k(t-\lambda) - d \left(
-\sqrt{t+0.001} - \sqrt{\lambda+0.001} \right) \right) \right\] \$\$
+\$\$ V(t) = A \left\[ 1 - e^{ -k(t-\lambda) - d \left( \sqrt{t+0.001} -
+\sqrt{\lambda+0.001} \right) } \right\] \$\$
 
 where:
 

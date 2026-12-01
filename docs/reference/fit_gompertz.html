@@ -91,24 +91,13 @@ May contain any of:</p><ul><li><p><code>A</code></p></li>
 
 <p>$$
 V(t)=
-A
-\exp
-\left[
--
-\exp
-\left(
-\frac{\mu e}{A}
-(\lambda-t)
-+
-1
-\right)
-\right]
+A\,e^{-e^{\left(\frac{\mu e}{A}(\lambda-t)+1\right)}}
 $$</p>
 <p>where:</p>
 <ul><li><p>\(V(t)\) is cumulative gas production at time \(t\)</p></li>
 <li><p>\(A\) is asymptotic gas production</p></li>
 <li><p>\(\mu\) is the maximum gas production rate</p></li>
-<li><p>\(\lambda\) is lag time</p></li>
+<li><p>\(\lambda\) is the lag time</p></li>
 <li><p>\(e\) is Euler's number</p></li>
 </ul></div>
 
