@@ -1,161 +1,109 @@
 
 # rumenGP 0.2.1
 
-## New Models
+## New Features
 
-Added two new nonlinear gas production models:
+### ANKOM RF Blank Correction
 
-* Burr XII
-* Inverse Paralogistic
-
-### Burr XII
-
-Equation:
-
-V(t) = VF [1 - (1 + (rt)^a)^(-p)]
-
-Features:
-
-* Flexible four-parameter sigmoidal model
-* Accommodates diverse fermentation profiles
-* Supports asymmetry and variable inflection behavior
-* Useful for comparative model-selection studies
-
-### Inverse Paralogistic
-
-Equation:
-
-V(t) = VF [1 + (rt)^(-a)]^(-a)
-
-Features:
-
-* Flexible three-parameter sigmoidal model
-* Biologically interpretable asymptote
-* Strong performance across diverse fermentation profiles
+* Added optional blank-bottle correction to `process_ankom()`.
+* Supports subtraction of gas production from blank bottles during ANKOM RF data processing.
+* Improves preprocessing workflows and facilitates standardized correction procedures for in vitro fermentation experiments.
 
 ---
 
-## Documentation Improvements
+## Improvements
 
-### Model Reference Vignette
+### Data Processing
 
-Updated the "Model Equations Reference" vignette:
+* Improved handling of observations collected at `Time = 0`.
+* Increased robustness of model fitting when time-zero observations are present.
+* Improved consistency across supported gas-production models.
 
-* Added Burr XII documentation
-* Added Inverse Paralogistic documentation
-* Added model-selection guidance
-* Expanded model-equivalence discussion
+### Model Fitting
 
-### Model Interpretation Vignette
+* Reviewed and corrected model-specific fitting behavior to ensure consistency with documented mathematical formulations.
+* Clarified the mathematical equivalence among:
+  * Groot
+  * Generalized Michaelis-Menten
+  * Log-logistic
 
-Updated the "Interpreting Gas Production Models" vignette:
+* Documented parameter correspondence among equivalent parameterizations:
+  * `VF = A = VF`
+  * `b = K = 1/r`
+  * `k = c = a`
 
-* Added interpretation of Burr XII parameters
-* Added interpretation of Inverse Paralogistic parameters
-* Expanded discussion of shape parameters
-* Added model-equivalence interpretation
-* Added practical model-selection guidance
-
-### Getting Started Vignette
-
-Updated the "Getting Started with rumenGP" vignette:
-
-* Added Burr XII examples
-* Added Inverse Paralogistic examples
-* Expanded model-comparison workflow
-* Added model-selection recommendations
-
-### Importing Non-ANKOM Data Vignette
-
-Updated the "Importing Non-ANKOM Data" vignette:
-
-* Added examples using newly implemented models
-* Expanded model-comparison examples
-* Added model-equivalence notes
+* Clarified differences in the treatment of time-zero observations among equivalent formulations.
 
 ---
 
-## Model Equivalence Documentation
+## Visualization
 
-Documented the mathematical equivalence of:
+Visualization functionality was substantially expanded.
 
-* Groot
-* Generalized Michaelis-Menten
-* Log-logistic
+### Raw Data Visualization
 
-Parameter correspondence:
+* Added treatment-level plotting options.
+* Added mean-treatment plotting options.
+* Improved support for exploratory visualization of fermentation data.
 
-* VF = A = VF
-* b = K = 1/r
-* k = c = a
+### Model Visualization
 
-Clarified that these models represent mathematically
-equivalent parameterizations of the same underlying
-sigmoidal gas-production curve for positive values of
-time.
+* Expanded visualization of fitted model curves.
+* Improved treatment-level interpretation of model predictions.
+* Enhanced model-comparison graphics.
 
-Documented differences in the handling of time-zero
-observations, including the exclusion of `Time_h = 0`
-when fitting the Groot model because the formulation
-is undefined at \(t = 0\), and the retention of
-time-zero observations in the Generalized
-Michaelis-Menten and Log-logistic formulations.
+### Residual Diagnostics
 
-rumenGP now implements all three parameterizations,
-allowing researchers to select the formulation most
-appropriate for their field while recognizing their
-underlying mathematical equivalence.
+* Expanded residual plotting capabilities.
+* Improved diagnostic visualizations for model assessment.
+
+### Dual-Pool Models
+
+* Added improved visualization of dual-pool decomposition analyses.
+* Enhanced interpretation of rapidly and slowly fermentable fractions.
 
 ---
 
-## README Improvements
+## Example Dataset
 
-Updated package documentation:
-
-* Added Burr XII
-* Added Inverse Paralogistic
-* Documented model equivalence
-* Expanded model-comparison examples
-* Added recommended model-selection workflow
-* Updated built-in model count
+* Replaced the previous example dataset.
+* Added a representative 24-hour ANKOM RF dataset.
+* Included multiple dietary treatments.
+* Included blank bottles to demonstrate blank-correction workflows.
 
 ---
 
-## Package Content
+## Documentation
 
-Current built-in model library:
+Documentation was comprehensively revised throughout the package.
 
-* Brody
-* Burr XII
-* Dual Logistic
-* EXP0
-* EXPL
-* Generalized Michaelis-Menten
-* Gompertz
-* Groot
-* Inverse Paralogistic
-* LE0
-* LEL
-* Logistic
-* Log-logistic
-* Mitscherlich
-* Ørskov and McDonald
+### Mathematical Documentation
 
-Total:
+* Standardized notation across all kinetic model descriptions.
+* Replaced `exp()` notation with equivalent Euler notation (`e^{x}`) where appropriate.
+* Harmonized parameter definitions across models.
+* Improved consistency and readability of model equations.
 
-* 15 built-in kinetic models
+### Package Documentation
+
+* Updated README documentation.
+* Updated function help files.
+* Updated vignettes.
+* Updated pkgdown website content.
+* Expanded model interpretation guidance.
+* Expanded model-comparison guidance.
 
 ---
 
 ## Quality Assurance
 
-* Updated package documentation throughout
-* Updated package website content
-* Updated vignettes
-* Updated examples
-* Maintained clean package checks
+* Regenerated package documentation using `roxygen2`.
+* Updated package examples.
+* Updated package website content.
+* Maintained compatibility with existing workflows.
+* No breaking API changes introduced.
 
-R CMD check:
+### R CMD check
 
 * 0 errors
 * 0 warnings

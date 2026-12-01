@@ -1,10 +1,12 @@
 ## Test environments
 
 * Windows 11, R 4.5.1
+
 * R-hub:
   * Linux
   * macOS
   * Windows
+
 * win-builder:
   * R-devel (Windows)
 
@@ -16,35 +18,19 @@
 
 This is a resubmission of rumenGP.
 
-This resubmission addresses the notes reported during
-the CRAN incoming pretest.
+Changes in version 0.2.1 include:
 
-Changes made:
+* Added optional blank-bottle correction in `process_ankom()` for ANKOM RF gas production data.
+* Improved handling of observations collected at Time = 0.
+* Clarified the mathematical equivalence among the Groot, Generalized Michaelis-Menten, and Log-logistic models.
+* Reviewed and corrected model-specific fitting behavior to ensure consistency with documented equations.
+* Expanded visualization functions to support treatment-level and mean-treatment displays for raw data, model fits, residuals, model comparisons, and dual-pool decomposition analyses.
+* Replaced the example dataset with a representative 24-hour ANKOM RF dataset containing multiple dietary treatments and blank bottles.
+* Revised package documentation, vignettes, help pages, and pkgdown website.
+* Standardized mathematical notation and parameter descriptions across model documentation.
 
-* Excluded cran-comments.md from package builds using
-  .Rbuildignore.
-* Updated package metadata.
-* Updated package citation infrastructure.
-* Rechecked the package locally.
-* Revalidated the package on R-hub and win-builder.
+The package was tested locally, on R-hub, and on win-builder.
 
-Current results:
+Current check results:
 
 0 errors | 0 warnings | 0 notes
-
-rumenGP provides tools for importing,
-processing, visualizing, fitting,
-comparing, and interpreting in vitro
-rumen gas production data.
-
-The package supports:
-
-* ANKOM RF workflows
-* Generic gas production datasets
-* Pressure-based measurements
-* Multiple kinetic models
-* Custom nonlinear models
-* Model comparison workflows
-* Treatment-level ranking
-* Diagnostic tools
-* Visualization functions
