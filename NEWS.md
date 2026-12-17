@@ -1,6 +1,15 @@
 # rumenGP 0.2.2
 
+## Maintenance
 
+* Incremented the package version to 0.2.2 for CRAN submission.
+* Updated package metadata and release documentation.
+* Retained the data-processing, model-fitting, and visualization
+  improvements introduced in version 0.2.1.
+* Added automated tests using `testthat` (edition 3) to verify
+  the availability of all 15 predefined kinetic-model fitting
+  functions and `fit_custom()`.
+  
 # rumenGP 0.2.1
 
 ## New Features

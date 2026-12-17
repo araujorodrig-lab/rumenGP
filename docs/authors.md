@@ -13,12 +13,12 @@ Source:
 
 Araujo Rodrigues A, Cuquetto Mantovani H (2026). *rumenGP: An R Package
 for Rumen Gas Production Modeling, Comparison, and Visualization*. R
-package version 0.1.1, <https://araujorodrig-lab.github.io/rumenGP/>.
+package version 0.2.1, <https://araujorodrig-lab.github.io/rumenGP/>.
 
     @Manual{,
       title = {rumenGP: An R Package for Rumen Gas Production Modeling, Comparison, and Visualization},
       author = {Arlan {Araujo Rodrigues} and Hilario {Cuquetto Mantovani}},
       year = {2026},
-      note = {R package version 0.1.1},
+      note = {R package version 0.2.1},
       url = {https://araujorodrig-lab.github.io/rumenGP/},
     }

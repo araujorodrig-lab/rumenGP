@@ -21,7 +21,8 @@ win-builder: [Insert verified results]
 
 ## Comments
 
-This is a resubmission of rumenGP, version 0.2.1.
+This submission updates rumenGP from version 0.2.1
+to version 0.2.2.
 
 Changes in this version include:
 

@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">rumenGP</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.2</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -47,124 +47,117 @@
     </div>
 
     <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.2.2" id="rumengp-022">rumenGP 0.2.2<a class="anchor" aria-label="anchor" href="#rumengp-022"></a></h2>
+<div class="section level3">
+<h3 id="maintenance-0-2-2">Maintenance<a class="anchor" aria-label="anchor" href="#maintenance-0-2-2"></a></h3>
+<ul><li>Incremented the package version to 0.2.2 for CRAN submission.</li>
+<li>Updated package metadata and release documentation.</li>
+<li>Retained the data-processing, model-fitting, and visualization improvements introduced in version 0.2.1.</li>
+<li>Added automated tests using <code>testthat</code> (edition 3) to verify the availability of all 15 predefined kinetic-model fitting functions and <code><a href="../reference/fit_custom.html">fit_custom()</a></code>.</li>
+</ul></div>
+</div>
+    <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.2.1" id="rumengp-021">rumenGP 0.2.1<a class="anchor" aria-label="anchor" href="#rumengp-021"></a></h2><p class="text-muted">CRAN release: 2026-10-07</p>
 <div class="section level3">
-<h3 id="new-models-0-2-1">New Models<a class="anchor" aria-label="anchor" href="#new-models-0-2-1"></a></h3>
-<p>Added two new nonlinear gas production models:</p>
-<ul><li>Burr XII</li>
-<li>Inverse Paralogistic</li>
-</ul><div class="section level4">
-<h4 id="burr-xii-0-2-1">Burr XII<a class="anchor" aria-label="anchor" href="#burr-xii-0-2-1"></a></h4>
-<p>Equation:</p>
-<p>V(t) = VF [1 - (1 + (rt)<sup>a)</sup>(-p)]</p>
-<p>Features:</p>
-<ul><li>Flexible four-parameter sigmoidal model</li>
-<li>Accommodates diverse fermentation profiles</li>
-<li>Supports asymmetry and variable inflection behavior</li>
-<li>Useful for comparative model-selection studies</li>
-</ul></div>
+<h3 id="new-features-0-2-1">New Features<a class="anchor" aria-label="anchor" href="#new-features-0-2-1"></a></h3>
 <div class="section level4">
-<h4 id="inverse-paralogistic-0-2-1">Inverse Paralogistic<a class="anchor" aria-label="anchor" href="#inverse-paralogistic-0-2-1"></a></h4>
-<p>Equation:</p>
-<p>V(t) = VF [1 + (rt)^(-a)]^(-a)</p>
-<p>Features:</p>
-<ul><li>Flexible three-parameter sigmoidal model</li>
-<li>Biologically interpretable asymptote</li>
-<li>Strong performance across diverse fermentation profiles</li>
+<h4 id="ankom-rf-blank-correction-0-2-1">ANKOM RF Blank Correction<a class="anchor" aria-label="anchor" href="#ankom-rf-blank-correction-0-2-1"></a></h4>
+<ul><li>Added optional blank-bottle correction to <code><a href="../reference/process_ankom.html">process_ankom()</a></code>.</li>
+<li>Supports subtraction of gas production from blank bottles during ANKOM RF data processing.</li>
+<li>Improves preprocessing workflows and facilitates standardized correction procedures for in vitro fermentation experiments.</li>
 </ul><hr></div>
 </div>
 <div class="section level3">
-<h3 id="documentation-improvements-0-2-1">Documentation Improvements<a class="anchor" aria-label="anchor" href="#documentation-improvements-0-2-1"></a></h3>
+<h3 id="improvements-0-2-1">Improvements<a class="anchor" aria-label="anchor" href="#improvements-0-2-1"></a></h3>
 <div class="section level4">
-<h4 id="model-reference-vignette-0-2-1">Model Reference Vignette<a class="anchor" aria-label="anchor" href="#model-reference-vignette-0-2-1"></a></h4>
-<p>Updated the “Model Equations Reference” vignette:</p>
-<ul><li>Added Burr XII documentation</li>
-<li>Added Inverse Paralogistic documentation</li>
-<li>Added model-selection guidance</li>
-<li>Expanded model-equivalence discussion</li>
+<h4 id="data-processing-0-2-1">Data Processing<a class="anchor" aria-label="anchor" href="#data-processing-0-2-1"></a></h4>
+<ul><li>Improved handling of observations collected at <code>Time = 0</code>.</li>
+<li>Increased robustness of model fitting when time-zero observations are present.</li>
+<li>Improved consistency across supported gas-production models.</li>
 </ul></div>
 <div class="section level4">
-<h4 id="model-interpretation-vignette-0-2-1">Model Interpretation Vignette<a class="anchor" aria-label="anchor" href="#model-interpretation-vignette-0-2-1"></a></h4>
-<p>Updated the “Interpreting Gas Production Models” vignette:</p>
-<ul><li>Added interpretation of Burr XII parameters</li>
-<li>Added interpretation of Inverse Paralogistic parameters</li>
-<li>Expanded discussion of shape parameters</li>
-<li>Added model-equivalence interpretation</li>
-<li>Added practical model-selection guidance</li>
-</ul></div>
-<div class="section level4">
-<h4 id="getting-started-vignette-0-2-1">Getting Started Vignette<a class="anchor" aria-label="anchor" href="#getting-started-vignette-0-2-1"></a></h4>
-<p>Updated the “Getting Started with rumenGP” vignette:</p>
-<ul><li>Added Burr XII examples</li>
-<li>Added Inverse Paralogistic examples</li>
-<li>Expanded model-comparison workflow</li>
-<li>Added model-selection recommendations</li>
-</ul></div>
-<div class="section level4">
-<h4 id="importing-non-ankom-data-vignette-0-2-1">Importing Non-ANKOM Data Vignette<a class="anchor" aria-label="anchor" href="#importing-non-ankom-data-vignette-0-2-1"></a></h4>
-<p>Updated the “Importing Non-ANKOM Data” vignette:</p>
-<ul><li>Added examples using newly implemented models</li>
-<li>Expanded model-comparison examples</li>
-<li>Added model-equivalence notes</li>
-</ul><hr></div>
-</div>
-<div class="section level3">
-<h3 id="model-equivalence-documentation-0-2-1">Model Equivalence Documentation<a class="anchor" aria-label="anchor" href="#model-equivalence-documentation-0-2-1"></a></h3>
-<p>Documented the mathematical equivalence of:</p>
+<h4 id="model-fitting-0-2-1">Model Fitting<a class="anchor" aria-label="anchor" href="#model-fitting-0-2-1"></a></h4>
+<ul><li>Reviewed and corrected model-specific fitting behavior to ensure consistency with documented mathematical formulations.</li>
+<li>Clarified the mathematical equivalence among:
 <ul><li>Groot</li>
 <li>Generalized Michaelis-Menten</li>
 <li>Log-logistic</li>
-</ul><p>Parameter correspondence:</p>
-<ul><li>VF = A = VF</li>
-<li>b = K = 1/r</li>
-<li>k = c = a</li>
-</ul><p>Clarified that these models represent mathematically equivalent parameterizations of the same underlying sigmoidal gas-production curve for positive values of time.</p>
-<p>Documented differences in the handling of time-zero observations, including the exclusion of <code>Time_h = 0</code> when fitting the Groot model because the formulation is undefined at (t = 0), and the retention of time-zero observations in the Generalized Michaelis-Menten and Log-logistic formulations.</p>
-<p>rumenGP now implements all three parameterizations, allowing researchers to select the formulation most appropriate for their field while recognizing their underlying mathematical equivalence.</p>
-<hr></div>
+</ul></li>
+<li>Documented parameter correspondence among equivalent parameterizations:
+<ul><li><code>VF = A = VF</code></li>
+<li><code>b = K = 1/r</code></li>
+<li><code>k = c = a</code></li>
+</ul></li>
+<li>Clarified differences in the treatment of time-zero observations among equivalent formulations.</li>
+</ul><hr></div>
+</div>
 <div class="section level3">
-<h3 id="readme-improvements-0-2-1">README Improvements<a class="anchor" aria-label="anchor" href="#readme-improvements-0-2-1"></a></h3>
-<p>Updated package documentation:</p>
-<ul><li>Added Burr XII</li>
-<li>Added Inverse Paralogistic</li>
-<li>Documented model equivalence</li>
-<li>Expanded model-comparison examples</li>
-<li>Added recommended model-selection workflow</li>
-<li>Updated built-in model count</li>
+<h3 id="visualization-0-2-1">Visualization<a class="anchor" aria-label="anchor" href="#visualization-0-2-1"></a></h3>
+<p>Visualization functionality was substantially expanded.</p>
+<div class="section level4">
+<h4 id="raw-data-visualization-0-2-1">Raw Data Visualization<a class="anchor" aria-label="anchor" href="#raw-data-visualization-0-2-1"></a></h4>
+<ul><li>Added treatment-level plotting options.</li>
+<li>Added mean-treatment plotting options.</li>
+<li>Improved support for exploratory visualization of fermentation data.</li>
+</ul></div>
+<div class="section level4">
+<h4 id="model-visualization-0-2-1">Model Visualization<a class="anchor" aria-label="anchor" href="#model-visualization-0-2-1"></a></h4>
+<ul><li>Expanded visualization of fitted model curves.</li>
+<li>Improved treatment-level interpretation of model predictions.</li>
+<li>Enhanced model-comparison graphics.</li>
+</ul></div>
+<div class="section level4">
+<h4 id="residual-diagnostics-0-2-1">Residual Diagnostics<a class="anchor" aria-label="anchor" href="#residual-diagnostics-0-2-1"></a></h4>
+<ul><li>Expanded residual plotting capabilities.</li>
+<li>Improved diagnostic visualizations for model assessment.</li>
+</ul></div>
+<div class="section level4">
+<h4 id="dual-pool-models-0-2-1">Dual-Pool Models<a class="anchor" aria-label="anchor" href="#dual-pool-models-0-2-1"></a></h4>
+<ul><li>Added improved visualization of dual-pool decomposition analyses.</li>
+<li>Enhanced interpretation of rapidly and slowly fermentable fractions.</li>
+</ul><hr></div>
+</div>
+<div class="section level3">
+<h3 id="example-dataset-0-2-1">Example Dataset<a class="anchor" aria-label="anchor" href="#example-dataset-0-2-1"></a></h3>
+<ul><li>Replaced the previous example dataset.</li>
+<li>Added a representative 24-hour ANKOM RF dataset.</li>
+<li>Included multiple dietary treatments.</li>
+<li>Included blank bottles to demonstrate blank-correction workflows.</li>
 </ul><hr></div>
 <div class="section level3">
-<h3 id="package-content-0-2-1">Package Content<a class="anchor" aria-label="anchor" href="#package-content-0-2-1"></a></h3>
-<p>Current built-in model library:</p>
-<ul><li>Brody</li>
-<li>Burr XII</li>
-<li>Dual Logistic</li>
-<li>EXP0</li>
-<li>EXPL</li>
-<li>Generalized Michaelis-Menten</li>
-<li>Gompertz</li>
-<li>Groot</li>
-<li>Inverse Paralogistic</li>
-<li>LE0</li>
-<li>LEL</li>
-<li>Logistic</li>
-<li>Log-logistic</li>
-<li>Mitscherlich</li>
-<li>Ørskov and McDonald</li>
-</ul><p>Total:</p>
-<ul><li>15 built-in kinetic models</li>
+<h3 id="documentation-0-2-1">Documentation<a class="anchor" aria-label="anchor" href="#documentation-0-2-1"></a></h3>
+<p>Documentation was comprehensively revised throughout the package.</p>
+<div class="section level4">
+<h4 id="mathematical-documentation-0-2-1">Mathematical Documentation<a class="anchor" aria-label="anchor" href="#mathematical-documentation-0-2-1"></a></h4>
+<ul><li>Standardized notation across all kinetic model descriptions.</li>
+<li>Replaced <code><a href="https://rdrr.io/r/base/Log.html" class="external-link">exp()</a></code> notation with equivalent Euler notation (<code>e^{x}</code>) where appropriate.</li>
+<li>Harmonized parameter definitions across models.</li>
+<li>Improved consistency and readability of model equations.</li>
+</ul></div>
+<div class="section level4">
+<h4 id="package-documentation-0-2-1">Package Documentation<a class="anchor" aria-label="anchor" href="#package-documentation-0-2-1"></a></h4>
+<ul><li>Updated README documentation.</li>
+<li>Updated function help files.</li>
+<li>Updated vignettes.</li>
+<li>Updated pkgdown website content.</li>
+<li>Expanded model interpretation guidance.</li>
+<li>Expanded model-comparison guidance.</li>
 </ul><hr></div>
+</div>
 <div class="section level3">
 <h3 id="quality-assurance-0-2-1">Quality Assurance<a class="anchor" aria-label="anchor" href="#quality-assurance-0-2-1"></a></h3>
-<ul><li>Updated package documentation throughout</li>
-<li>Updated package website content</li>
-<li>Updated vignettes</li>
-<li>Updated examples</li>
-<li>Maintained clean package checks</li>
-</ul><p>R CMD check:</p>
+<ul><li>Regenerated package documentation using <code>roxygen2</code>.</li>
+<li>Updated package examples.</li>
+<li>Updated package website content.</li>
+<li>Maintained compatibility with existing workflows.</li>
+<li>No breaking API changes introduced.</li>
+</ul><div class="section level4">
+<h4 id="r-cmd-check-0-2-1">R CMD check<a class="anchor" aria-label="anchor" href="#r-cmd-check-0-2-1"></a></h4>
 <ul><li>0 errors</li>
 <li>0 warnings</li>
 <li>0 notes</li>
 </ul></div>
+</div>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside></div>
