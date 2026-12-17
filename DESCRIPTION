@@ -46,8 +46,10 @@ Suggests:
     knitr,
     rmarkdown,
     pkgdown,
-    spelling
+    spelling,
+    testthat (>= 3.0.0)
 VignetteBuilder:
     knitr
 Language: en-US
 NeedsCompilation: no
+Config/testthat/edition: 3
