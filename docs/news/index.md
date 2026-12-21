@@ -1,5 +1,24 @@
 # Changelog
 
+## rumenGP 0.2.3
+
+### CRAN Maintenance
+
+- Optimized the
+  [`fit_custom()`](https://araujorodrig-lab.github.io/rumenGP/reference/fit_custom.md)
+  documentation example by using a representative bottle and removing
+  unnecessary repeated model fitting.
+- Optimized the
+  [`fit_burr_xii()`](https://araujorodrig-lab.github.io/rumenGP/reference/fit_burr_xii.md)
+  documentation example by reducing the number of fitted bottles and
+  model evaluations.
+- Reduced computational overhead in package examples to improve
+  execution times during CRAN checks.
+- Preserved demonstrations of nonlinear model fitting, parameter
+  initialization, summaries, and diagnostics.
+- No changes were made to the underlying model-fitting algorithms or
+  their mathematical formulations.
+
 ## rumenGP 0.2.2
 
 ### Maintenance

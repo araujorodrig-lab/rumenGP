@@ -9,7 +9,7 @@ to each bottle in a rumen_gp dataset."></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">rumenGP</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.2</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.3</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -151,13 +151,8 @@ than simpler models</p></li>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="va">files</span> <span class="op">&lt;-</span> <span class="fu"><a href="example_data.html">example_data</a></span><span class="op">(</span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="va">raw_data</span> <span class="op">&lt;-</span> <span class="fu"><a href="read_ankom.html">read_ankom</a></span><span class="op">(</span></span></span>
-<span class="r-in"><span>  <span class="va">files</span><span class="op">$</span><span class="va">ankom</span></span></span>
-<span class="r-in"><span><span class="op">)</span></span></span>
-<span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="va">metadata</span> <span class="op">&lt;-</span> <span class="fu"><a href="read_metadata.html">read_metadata</a></span><span class="op">(</span></span></span>
-<span class="r-in"><span>  <span class="va">files</span><span class="op">$</span><span class="va">metadata</span></span></span>
-<span class="r-in"><span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">raw_data</span> <span class="op">&lt;-</span> <span class="fu"><a href="read_ankom.html">read_ankom</a></span><span class="op">(</span><span class="va">files</span><span class="op">$</span><span class="va">ankom</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">metadata</span> <span class="op">&lt;-</span> <span class="fu"><a href="read_metadata.html">read_metadata</a></span><span class="op">(</span><span class="va">files</span><span class="op">$</span><span class="va">metadata</span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="va">gp</span> <span class="op">&lt;-</span> <span class="fu"><a href="process_ankom.html">process_ankom</a></span><span class="op">(</span></span></span>
 <span class="r-in"><span>  <span class="va">raw_data</span>,</span></span>
@@ -166,45 +161,12 @@ than simpler models</p></li>
 <span class="r-in"><span>  temperature_c <span class="op">=</span> <span class="fl">39</span></span></span>
 <span class="r-in"><span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="va">gp_clean</span> <span class="op">&lt;-</span> <span class="fu"><a href="exclude_heads.html">exclude_heads</a></span><span class="op">(</span></span></span>
-<span class="r-in"><span>  <span class="va">gp</span>,</span></span>
-<span class="r-in"><span>  heads <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span></span>
-<span class="r-in"><span>    <span class="st">"1"</span>,</span></span>
-<span class="r-in"><span>    <span class="st">"2"</span>,</span></span>
-<span class="r-in"><span>    <span class="st">"4"</span>,</span></span>
-<span class="r-in"><span>    <span class="st">"20"</span></span></span>
-<span class="r-in"><span>  <span class="op">)</span>,</span></span>
-<span class="r-in"><span>  reason <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span></span>
-<span class="r-in"><span>    <span class="st">"Abnormal gas profile"</span>,</span></span>
-<span class="r-in"><span>    <span class="st">"Abnormal gas profile"</span>,</span></span>
-<span class="r-in"><span>    <span class="st">"Abnormal gas profile"</span>,</span></span>
-<span class="r-in"><span>    <span class="st">"Abnormal gas profile"</span></span></span>
-<span class="r-in"><span>  <span class="op">)</span></span></span>
-<span class="r-in"><span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="co"># Select one bottle for a computationally efficient example</span></span></span>
+<span class="r-in"><span><span class="va">gp_small</span> <span class="op">&lt;-</span> <span class="va">gp</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/character.html" class="external-link">as.character</a></span><span class="op">(</span><span class="va">gp</span><span class="op">$</span><span class="va">Head</span><span class="op">)</span> <span class="op">==</span> <span class="st">"10"</span>, <span class="op">]</span></span></span>
 <span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co"># Fit using package default starting values</span></span></span>
-<span class="r-in"><span><span class="va">fit_default</span> <span class="op">&lt;-</span> <span class="fu">fit_burr_xii</span><span class="op">(</span></span></span>
-<span class="r-in"><span>  <span class="va">gp_clean</span></span></span>
-<span class="r-in"><span><span class="op">)</span></span></span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> Minor negative pressure values detected. Minimum PSI = -0.255 . These may reflect normal sensor variation.</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> rumenGP data validation passed.</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> Observations: 3038</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> Heads: 21</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> Treatments: 5</span>
-<span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">fit_default</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Burr XII model summary</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> ----------------------</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Total bottles: 21</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Successful fits: 21</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Failed fits: 0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Low R-squared (&lt; 0.90): 0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co"># Fit using custom starting values</span></span></span>
-<span class="r-in"><span><span class="va">fit_custom_start</span> <span class="op">&lt;-</span> <span class="fu">fit_burr_xii</span><span class="op">(</span></span></span>
-<span class="r-in"><span>  <span class="va">gp_clean</span>,</span></span>
+<span class="r-in"><span><span class="co"># Fit Burr XII using custom starting values</span></span></span>
+<span class="r-in"><span><span class="va">fit</span> <span class="op">&lt;-</span> <span class="fu">fit_burr_xii</span><span class="op">(</span></span></span>
+<span class="r-in"><span>  <span class="va">gp_small</span>,</span></span>
 <span class="r-in"><span>  start <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span></span>
 <span class="r-in"><span>    VF <span class="op">=</span> <span class="fl">120</span>,</span></span>
 <span class="r-in"><span>    r <span class="op">=</span> <span class="fl">0.10</span>,</span></span>
@@ -212,21 +174,28 @@ than simpler models</p></li>
 <span class="r-in"><span>    p <span class="op">=</span> <span class="fl">1</span></span></span>
 <span class="r-in"><span>  <span class="op">)</span></span></span>
 <span class="r-in"><span><span class="op">)</span></span></span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> Minor negative pressure values detected. Minimum PSI = -0.255 . These may reflect normal sensor variation.</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> rumenGP data validation passed.</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> Observations: 3038</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> Heads: 21</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> Treatments: 5</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Observations: 145</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Heads: 1</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Treatments: 1</span>
 <span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">fit_custom_start</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="co"># Summarize model results</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Burr XII model summary</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> ----------------------</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Total bottles: 21</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Successful fits: 21</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Total bottles: 1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Successful fits: 1</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Failed fits: 0</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Low R-squared (&lt; 0.90): 0</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># Inspect fitting diagnostics</span></span></span>
+<span class="r-in"><span><span class="va">fit</span><span class="op">$</span><span class="va">diagnostics</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Head Bottle Rep Treatment Converged Status      RSS        R2      RMSE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1   10     10   2       Low      TRUE     OK 71.95689 0.9992729 0.7044533</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>        AIC      BIC</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1 319.8955 334.7792</span>
 <span class="r-in"><span></span></span>
 </code></pre></div>
     </div>

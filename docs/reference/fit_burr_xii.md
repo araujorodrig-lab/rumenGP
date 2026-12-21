@@ -91,13 +91,8 @@ behavior.
 
 files <- example_data()
 
-raw_data <- read_ankom(
-  files$ankom
-)
-
-metadata <- read_metadata(
-  files$metadata
-)
+raw_data <- read_ankom(files$ankom)
+metadata <- read_metadata(files$metadata)
 
 gp <- process_ankom(
   raw_data,
@@ -106,45 +101,12 @@ gp <- process_ankom(
   temperature_c = 39
 )
 
-gp_clean <- exclude_heads(
-  gp,
-  heads = c(
-    "1",
-    "2",
-    "4",
-    "20"
-  ),
-  reason = c(
-    "Abnormal gas profile",
-    "Abnormal gas profile",
-    "Abnormal gas profile",
-    "Abnormal gas profile"
-  )
-)
+# Select one bottle for a computationally efficient example
+gp_small <- gp[as.character(gp$Head) == "10", ]
 
-# Fit using package default starting values
-fit_default <- fit_burr_xii(
-  gp_clean
-)
-#> Minor negative pressure values detected. Minimum PSI = -0.255 . These may reflect normal sensor variation.
-#> rumenGP data validation passed.
-#> Observations: 3038
-#> Heads: 21
-#> Treatments: 5
-
-summary(fit_default)
-#> 
-#> Burr XII model summary
-#> ----------------------
-#> Total bottles: 21
-#> Successful fits: 21
-#> Failed fits: 0
-#> Low R-squared (< 0.90): 0
-#> 
-
-# Fit using custom starting values
-fit_custom_start <- fit_burr_xii(
-  gp_clean,
+# Fit Burr XII using custom starting values
+fit <- fit_burr_xii(
+  gp_small,
   start = list(
     VF = 120,
     r = 0.10,
@@ -152,19 +114,26 @@ fit_custom_start <- fit_burr_xii(
     p = 1
   )
 )
-#> Minor negative pressure values detected. Minimum PSI = -0.255 . These may reflect normal sensor variation.
 #> rumenGP data validation passed.
-#> Observations: 3038
-#> Heads: 21
-#> Treatments: 5
+#> Observations: 145
+#> Heads: 1
+#> Treatments: 1
 
-summary(fit_custom_start)
+# Summarize model results
+summary(fit)
 #> 
 #> Burr XII model summary
 #> ----------------------
-#> Total bottles: 21
-#> Successful fits: 21
+#> Total bottles: 1
+#> Successful fits: 1
 #> Failed fits: 0
 #> Low R-squared (< 0.90): 0
 #> 
+
+# Inspect fitting diagnostics
+fit$diagnostics
+#>   Head Bottle Rep Treatment Converged Status      RSS        R2      RMSE
+#> 1   10     10   2       Low      TRUE     OK 71.95689 0.9992729 0.7044533
+#>        AIC      BIC
+#> 1 319.8955 334.7792
 ```

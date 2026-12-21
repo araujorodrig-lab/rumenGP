@@ -167,13 +167,8 @@ parameter estimates.
 
 files <- example_data()
 
-raw_data <- read_ankom(
-  files$ankom
-)
-
-metadata <- read_metadata(
-  files$metadata
-)
+raw_data <- read_ankom(files$ankom)
+metadata <- read_metadata(files$metadata)
 
 gp <- process_ankom(
   raw_data,
@@ -182,56 +177,29 @@ gp <- process_ankom(
   temperature_c = 39
 )
 
-gp_clean <- exclude_heads(
-  gp,
-  heads = c(
-    "1",
-    "2",
-    "4",
-    "20"
-  ),
-  reason = c(
-    "Abnormal gas profile",
-    "Abnormal gas profile",
-    "Abnormal gas profile",
-    "Abnormal gas profile"
-  )
-)
+# Use one bottle to keep the example computationally efficient
+gp_small <- gp[as.character(gp$Head) == "10", ]
 
-# Hyperbolic model
+# Fit a user-defined hyperbolic model
 custom_fit <- fit_custom(
-
-  data = gp_clean,
-
-  formula =
-    Gas_mL ~
-      A *
-      (
-        Time_h /
-        (
-          Time_h + K
-        )
-      ),
-
+  data = gp_small,
+  formula = Gas_mL ~ A * (Time_h / (Time_h + K)),
   start = list(
     A = 150,
     K = 10
   ),
-
   lower = c(
     A = 0,
     K = 0
   ),
-
   model_name = "Hyperbolic"
-
 )
-#> Minor negative pressure values detected. Minimum PSI = -0.255 . These may reflect normal sensor variation.
 #> rumenGP data validation passed.
-#> Observations: 3038
-#> Heads: 21
-#> Treatments: 5
+#> Observations: 145
+#> Heads: 1
+#> Treatments: 1
 
+# Summarize model results
 summary(custom_fit)
 #> 
 #> Custom model summary
@@ -241,61 +209,41 @@ summary(custom_fit)
 #> Formula:
 #> Gas_mL ~ A * (Time_h/(Time_h + K))
 #> 
-#> Total bottles: 21
-#> Successful fits: 21
+#> Total bottles: 1
+#> Successful fits: 1
 #> Failed fits: 0
-#> Mean R-squared: 0.9951
-#> Mean RMSE: 1.2719
-#> Mean AIC: 468.4219
-#> Mean BIC: 477.345
+#> Mean R-squared: 0.9979
+#> Mean RMSE: 1.1986
+#> Mean AIC: 470.0278
+#> Mean BIC: 478.958
 #> 
 
-# Find a bottle with a successful fit
-successful_head <-
-  custom_fit$diagnostics |>
-  dplyr::filter(
-    Converged
-  ) |>
-  dplyr::slice(1) |>
-  dplyr::pull(
-    Head
+# Inspect fitting diagnostics
+custom_fit$diagnostics
+#>   Head Bottle Rep Treatment Converged Status      RSS        R2     RMSE
+#> 1   10     10   2       Low      TRUE     OK 208.3143 0.9978951 1.198604
+#>        AIC     BIC
+#> 1 470.0278 478.958
+
+# Visualize the fitted curve and residuals
+if (any(custom_fit$diagnostics$Converged, na.rm = TRUE)) {
+
+  successful_head <- as.character(
+    custom_fit$diagnostics$Head[
+      which(custom_fit$diagnostics$Converged)[1]
+    ]
   )
 
-plot_fit(
-  custom_fit,
-  head = successful_head
-)
+  plot_fit(
+    custom_fit,
+    head = successful_head
+  )
 
-
-plot_residuals(
-  custom_fit,
-  head = successful_head
-)
+  plot_residuals(
+    custom_fit,
+    head = successful_head
+  )
+}
 #> `geom_smooth()` using formula = 'y ~ x'
 
-
-# Compare against built-in models
-compare_models(
-  Groot = fit_groot(gp_clean),
-  BurrXII = fit_burr_xii(gp_clean),
-  Hyperbolic = custom_fit
-)
-#> Minor negative pressure values detected. Minimum PSI = -0.255 . These may reflect normal sensor variation.
-#> rumenGP data validation passed.
-#> Observations: 3038
-#> Heads: 21
-#> Treatments: 5
-#> Minor negative pressure values detected. Minimum PSI = -0.255 . These may reflect normal sensor variation.
-#> rumenGP data validation passed.
-#> Observations: 3038
-#> Heads: 21
-#> Treatments: 5
-#>        Model Bottles Successful_Fits Failed_Fits   Mean_R2 Mean_RMSE Mean_RSS
-#> 1      Groot      21              21           0 0.9967168 1.0031864 152.2996
-#> 2    BurrXII      21              21           0 0.9977206 0.8545103 116.2486
-#> 3 Hyperbolic      21              21           0 0.9950576 1.2718832 264.6107
-#>   Mean_AIC Mean_BIC Lambda_Boundary
-#> 1 409.1374 421.0085               0
-#> 2 360.5435 375.4154               0
-#> 3 468.4219 477.3450               0
 ```
