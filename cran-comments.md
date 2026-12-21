@@ -1,7 +1,7 @@
-
 ## Test environments
 
 * Local: Windows 11, R 4.5.1
+* Windows R-devel: pending verification
 
 ## R CMD check results
 
@@ -10,41 +10,37 @@ Local: 0 errors | 0 warnings | 0 notes
 The local check was performed with system-clock verification
 disabled because external time verification was unavailable.
 
-## Previous win-builder results
+## Resubmission
 
-Version 0.2.1 was checked on Windows using R-devel.
+This is a revised submission of rumenGP following the
+automated CRAN incoming checks for version 0.2.2.
 
-The check reported one WARNING related to the package version
-and one NOTE concerning example execution times.
+The previous submission produced one NOTE on Windows R-devel
+because two documentation examples exceeded 10 seconds:
 
-The version warning was addressed by incrementing the package
-version to 0.2.2.
+* fit_custom(): 12.17 seconds
+* fit_burr_xii(): 11.17 seconds
 
-The example execution-time NOTE affected fit_custom(),
-fit_burr_xii(), and summary.burr_xii_fit().
+The examples were revised to reduce execution time by
+limiting model fitting to a representative bottle and
+removing unnecessary repeated model fitting.
 
-## Comments
+These changes preserve the essential demonstrations of
+model fitting, summaries, and diagnostics.
 
-This submission updates rumenGP from version 0.2.1 to 0.2.2.
+No changes were made to the underlying model-fitting
+algorithms.
 
-The update includes the following improvements:
+The previous Debian R-devel check completed successfully.
 
-* Added optional blank-bottle correction to process_ankom()
-  for ANKOM RF gas-production data.
-* Improved handling of observations collected at time zero.
-* Clarified the mathematical equivalence among the Groot,
-  Generalized Michaelis-Menten, and Log-logistic models.
-* Improved model-specific fitting behavior to ensure
-  consistency with documented mathematical equations.
-* Expanded visualization capabilities for treatment-level
-  analyses, fitted curves, residual diagnostics, model
-  comparisons, and dual-pool decomposition.
-* Updated the example dataset to a representative 24-hour
-  ANKOM RF experiment with multiple dietary treatments
-  and blank bottles.
-* Revised documentation, vignettes, and the package website.
-* Standardized mathematical notation and parameter
-  definitions across model documentation.
-* Added automated tests using testthat edition 3 to verify
-  the availability of all 15 predefined model-fitting
-  functions and fit_custom().
+## Changes
+
+The update also includes improvements to:
+
+* Optional blank-bottle correction for ANKOM RF data.
+* Handling of time-zero observations.
+* Mathematical consistency among nonlinear gas-production models.
+* Documentation of equivalent model parameterizations.
+* Treatment-level visualization and model diagnostics.
+* Example datasets, documentation, and vignettes.
+* Automated testing using testthat edition 3.

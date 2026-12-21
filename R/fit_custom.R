@@ -116,13 +116,8 @@
 #'
 #' files <- example_data()
 #'
-#' raw_data <- read_ankom(
-#'   files$ankom
-#' )
-#'
-#' metadata <- read_metadata(
-#'   files$metadata
-#' )
+#' raw_data <- read_ankom(files$ankom)
+#' metadata <- read_metadata(files$metadata)
 #'
 #' gp <- process_ankom(
 #'   raw_data,
@@ -131,80 +126,49 @@
 #'   temperature_c = 39
 #' )
 #'
-#' gp_clean <- exclude_heads(
-#'   gp,
-#'   heads = c(
-#'     "1",
-#'     "2",
-#'     "4",
-#'     "20"
-#'   ),
-#'   reason = c(
-#'     "Abnormal gas profile",
-#'     "Abnormal gas profile",
-#'     "Abnormal gas profile",
-#'     "Abnormal gas profile"
-#'   )
-#' )
+#' # Use one bottle to keep the example computationally efficient
+#' gp_small <- gp[as.character(gp$Head) == "10", ]
 #'
-#' # Hyperbolic model
+#' # Fit a user-defined hyperbolic model
 #' custom_fit <- fit_custom(
-#'
-#'   data = gp_clean,
-#'
-#'   formula =
-#'     Gas_mL ~
-#'       A *
-#'       (
-#'         Time_h /
-#'         (
-#'           Time_h + K
-#'         )
-#'       ),
-#'
+#'   data = gp_small,
+#'   formula = Gas_mL ~ A * (Time_h / (Time_h + K)),
 #'   start = list(
 #'     A = 150,
 #'     K = 10
 #'   ),
-#'
 #'   lower = c(
 #'     A = 0,
 #'     K = 0
 #'   ),
-#'
 #'   model_name = "Hyperbolic"
-#'
 #' )
 #'
+#' # Summarize model results
 #' summary(custom_fit)
 #'
-#' # Find a bottle with a successful fit
-#' successful_head <-
-#'   custom_fit$diagnostics |>
-#'   dplyr::filter(
-#'     Converged
-#'   ) |>
-#'   dplyr::slice(1) |>
-#'   dplyr::pull(
-#'     Head
+#' # Inspect fitting diagnostics
+#' custom_fit$diagnostics
+#'
+#' # Visualize the fitted curve and residuals
+#' if (any(custom_fit$diagnostics$Converged, na.rm = TRUE)) {
+#'
+#'   successful_head <- as.character(
+#'     custom_fit$diagnostics$Head[
+#'       which(custom_fit$diagnostics$Converged)[1]
+#'     ]
 #'   )
 #'
-#' plot_fit(
-#'   custom_fit,
-#'   head = successful_head
-#' )
+#'   plot_fit(
+#'     custom_fit,
+#'     head = successful_head
+#'   )
 #'
-#' plot_residuals(
-#'   custom_fit,
-#'   head = successful_head
-#' )
-#'
-#' # Compare against built-in models
-#' compare_models(
-#'   Groot = fit_groot(gp_clean),
-#'   BurrXII = fit_burr_xii(gp_clean),
-#'   Hyperbolic = custom_fit
-#' )
+#'   plot_residuals(
+#'     custom_fit,
+#'     head = successful_head
+#'   )
+#' }
 #'
 #' @return A \code{custom_fit} object containing:
 #' \itemize{

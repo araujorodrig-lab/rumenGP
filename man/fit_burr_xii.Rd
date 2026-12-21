@@ -95,13 +95,8 @@ than simpler models
 
 files <- example_data()
 
-raw_data <- read_ankom(
-  files$ankom
-)
-
-metadata <- read_metadata(
-  files$metadata
-)
+raw_data <- read_ankom(files$ankom)
+metadata <- read_metadata(files$metadata)
 
 gp <- process_ankom(
   raw_data,
@@ -110,32 +105,12 @@ gp <- process_ankom(
   temperature_c = 39
 )
 
-gp_clean <- exclude_heads(
-  gp,
-  heads = c(
-    "1",
-    "2",
-    "4",
-    "20"
-  ),
-  reason = c(
-    "Abnormal gas profile",
-    "Abnormal gas profile",
-    "Abnormal gas profile",
-    "Abnormal gas profile"
-  )
-)
+# Select one bottle for a computationally efficient example
+gp_small <- gp[as.character(gp$Head) == "10", ]
 
-# Fit using package default starting values
-fit_default <- fit_burr_xii(
-  gp_clean
-)
-
-summary(fit_default)
-
-# Fit using custom starting values
-fit_custom_start <- fit_burr_xii(
-  gp_clean,
+# Fit Burr XII using custom starting values
+fit <- fit_burr_xii(
+  gp_small,
   start = list(
     VF = 120,
     r = 0.10,
@@ -144,6 +119,10 @@ fit_custom_start <- fit_burr_xii(
   )
 )
 
-summary(fit_custom_start)
+# Summarize model results
+summary(fit)
+
+# Inspect fitting diagnostics
+fit$diagnostics
 
 }
