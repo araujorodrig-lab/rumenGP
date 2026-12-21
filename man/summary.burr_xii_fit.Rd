@@ -47,13 +47,8 @@ asymmetry, and inflection behavior.
 
 files <- example_data()
 
-raw_data <- read_ankom(
-  files$ankom
-)
-
-metadata <- read_metadata(
-  files$metadata
-)
+raw_data <- read_ankom(files$ankom)
+metadata <- read_metadata(files$metadata)
 
 gp <- process_ankom(
   raw_data,
@@ -62,30 +57,14 @@ gp <- process_ankom(
   temperature_c = 39
 )
 
+# Select one representative bottle to reduce execution time
+gp_small <- gp[as.character(gp$Head) == "10", ]
 
-gp_clean <- exclude_heads(
-  gp,
-  heads = c(
-    "1",
-    "2",
-    "4",
-    "20"
-  ),
-  reason = c(
-    "Abnormal gas profile",
-    "Abnormal gas profile",
-    "Abnormal gas profile",
-    "Abnormal gas profile"
-  )
-)
+# Fit the Burr XII model
+fit <- fit_burr_xii(gp_small)
 
-fit <- fit_burr_xii(
-  gp_clean
-)
-
-summary(
-  fit
-)
+# Display the model summary
+summary(fit)
 
 }
 \seealso{

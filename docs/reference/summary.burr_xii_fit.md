@@ -66,13 +66,8 @@ The parameter `r` controls the speed of gas production, while `a` and
 
 files <- example_data()
 
-raw_data <- read_ankom(
-  files$ankom
-)
-
-metadata <- read_metadata(
-  files$metadata
-)
+raw_data <- read_ankom(files$ankom)
+metadata <- read_metadata(files$metadata)
 
 gp <- process_ankom(
   raw_data,
@@ -81,40 +76,23 @@ gp <- process_ankom(
   temperature_c = 39
 )
 
+# Select one representative bottle to reduce execution time
+gp_small <- gp[as.character(gp$Head) == "10", ]
 
-gp_clean <- exclude_heads(
-  gp,
-  heads = c(
-    "1",
-    "2",
-    "4",
-    "20"
-  ),
-  reason = c(
-    "Abnormal gas profile",
-    "Abnormal gas profile",
-    "Abnormal gas profile",
-    "Abnormal gas profile"
-  )
-)
-
-fit <- fit_burr_xii(
-  gp_clean
-)
-#> Minor negative pressure values detected. Minimum PSI = -0.255 . These may reflect normal sensor variation.
+# Fit the Burr XII model
+fit <- fit_burr_xii(gp_small)
 #> rumenGP data validation passed.
-#> Observations: 3038
-#> Heads: 21
-#> Treatments: 5
+#> Observations: 145
+#> Heads: 1
+#> Treatments: 1
 
-summary(
-  fit
-)
+# Display the model summary
+summary(fit)
 #> 
 #> Burr XII model summary
 #> ----------------------
-#> Total bottles: 21
-#> Successful fits: 21
+#> Total bottles: 1
+#> Successful fits: 1
 #> Failed fits: 0
 #> Low R-squared (< 0.90): 0
 #> 
